@@ -1,0 +1,191 @@
+{
+  "rabbit_version": "3.13.0",
+  "users": [
+    {
+      "name": "events",
+      "password_hash": "EjRWeOQPphy2MVnT8wCjV9BWj3MG2XsT6HcgWOZOsoaMKNNW",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": ["administrator"]
+    }
+  ],
+  "vhosts": [
+    { "name": "/" }
+  ],
+  "permissions": [
+    {
+      "user": "events",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "parameters": [],
+  "policies": [],
+  "exchanges": [
+    {
+      "name": "events.direct",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "events.retry.5s",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "events.retry.15s",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "events.retry.60s",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "events.retry.300s",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "events.dlq.exchange",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "events.main",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "events.wait.5s",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 5000,
+        "x-dead-letter-exchange": "events.direct",
+        "x-dead-letter-routing-key": "event.created"
+      }
+    },
+    {
+      "name": "events.wait.15s",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 15000,
+        "x-dead-letter-exchange": "events.direct",
+        "x-dead-letter-routing-key": "event.created"
+      }
+    },
+    {
+      "name": "events.wait.60s",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 60000,
+        "x-dead-letter-exchange": "events.direct",
+        "x-dead-letter-routing-key": "event.created"
+      }
+    },
+    {
+      "name": "events.wait.300s",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 300000,
+        "x-dead-letter-exchange": "events.direct",
+        "x-dead-letter-routing-key": "event.created"
+      }
+    },
+    {
+      "name": "events.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    }
+  ],
+  "bindings": [
+    {
+      "source": "events.direct",
+      "vhost": "/",
+      "destination": "events.main",
+      "destination_type": "queue",
+      "routing_key": "event.created",
+      "arguments": {}
+    },
+    {
+      "source": "events.retry.5s",
+      "vhost": "/",
+      "destination": "events.wait.5s",
+      "destination_type": "queue",
+      "routing_key": "event.created",
+      "arguments": {}
+    },
+    {
+      "source": "events.retry.15s",
+      "vhost": "/",
+      "destination": "events.wait.15s",
+      "destination_type": "queue",
+      "routing_key": "event.created",
+      "arguments": {}
+    },
+    {
+      "source": "events.retry.60s",
+      "vhost": "/",
+      "destination": "events.wait.60s",
+      "destination_type": "queue",
+      "routing_key": "event.created",
+      "arguments": {}
+    },
+    {
+      "source": "events.retry.300s",
+      "vhost": "/",
+      "destination": "events.wait.300s",
+      "destination_type": "queue",
+      "routing_key": "event.created",
+      "arguments": {}
+    },
+    {
+      "source": "events.dlq.exchange",
+      "vhost": "/",
+      "destination": "events.dlq",
+      "destination_type": "queue",
+      "routing_key": "event.created",
+      "arguments": {}
+    }
+  ]
+}
